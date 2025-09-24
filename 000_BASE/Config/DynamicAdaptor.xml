@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dynamicadaptor enviromnentPrefix="USS" mergeConfiguration="1">
+	<ServiceSettings>
+		<http_server_cert_validate>false</http_server_cert_validate>
+	</ServiceSettings>
+
+	<AdaptorLibrary>
+		<module progid="Gateway.DBNetDrv" assembly="DBNetDrv.dll"/>
+		<module progid="Gateway.WebAPIAdaptor" assembly="WebAPIDrv.dll"/>
+		<module progid="Gateway.HTTPAdaptor" assembly="HttpAdaptor.dll"/>
+		<module progid="Gateway.ICEAdaptor" assembly="ICEDrv.dll"/>
+	</AdaptorLibrary>
+
+	<!-- The Service For Data base-->
+
+	<TestDBService config_db_name="ConfigDB\TEST_DBSERVICE_CONFIG.db">
+		<Source name="TEST_DB_DATA_SRC">
+			<format type="TEST-DB-DATA-SRC"></format>
+			<connector class="Gateway.DBNetDrv" address="DefConnectionString" timeout="60">
+				<params config="TestDBDataConfig"></params>
+			</connector>
+		</Source>
+		<Destination name="TEST_HTTP_DEST" >
+			<format type="TEST-HTTP-DEST"></format>
+			<connector class="Gateway.HTTPAdaptor" address="https://jsonplaceholder.typicode.com/posts" timeout="30">
+				<params config="TestHttpDestConfig"/>
+			</connector>
+		</Destination>
+		<logging>
+			<log_level>full</log_level>
+			<!-- Allowed values are : exception, warning, info, debug, full -->
+		</logging>
+	</TestDBService>
+
+
+	<!-- The Service For WebAPIAdaptor-->
+
+	<HostIntegrationListnerService config_db_name="ConfigDB/API_CONFIG.db">
+		<Source name="HOST_INTEGRATION_LISTENER">
+			<format type="HOST-INTEGRATION-LISTENER-REQ">
+			</format>
+			<connector class="Gateway.WebAPIAdaptor" address="localhost:5000" timeout="180">
+				<params config="HostIntegrationListenerConfig"></params>
+			</connector>
+		</Source>
+		<Destination name="TEST_HTTP_DESTINATION" >
+			<format type="TEST-HTTP-DESTINATION"></format>
+			<connector class="Gateway.HTTPAdaptor" address="https://jsonplaceholder.typicode.com/posts" timeout="30">
+				<params config="TestHttpDestinationConfig"/>
+			</connector>
+		</Destination>
+		<logging>
+			<log_level>full</log_level>
+			<!-- Allowed values are : exception, warning, info, debug, full -->
+		</logging>
+		</HostIntegrationListnerService>
+
+
+	
+
+	<!-- The Param configuration  For Database -->
+
+
+	<TestDBDataConfig>
+		<add key="TestCommand" value="Select 'Testing..'"/>
+		<add key="ParameterPrefix" value=""/>
+		<add key="ParameterType" value="string"/>
+		<add key="timer" value="1"/>
+		<add key="timer_command" value="spx_GetHighSalaryEmployees"/>
+		<add key="timer_param" value="ALL"/>
+		<add key="timer_message" value="TestDBTimerMessage"/>
+		<add key="UseTransaction" value="0"/>
+		<add key="UseReturnValue" value="0"/>
+		<!--<add key="connect_event" value="db_connect_event"/>-->
+	</TestDBDataConfig>
+
+
+	<TestHttpDestConfig>
+		<add key="log_name" value="test_dest_http.log"/>
+		<add key="log_level" value="64"/>
+		<add key="log_hex" value="0"/>
+		<add key="html_decode" value="0"/>
+		<add key="request_timeout" value="30"/>
+		<add key="json_convert" value="y"/>
+		<add key="log_headers" value="y"></add>
+		<!--<add key="connect_event" value="AMLhttp_connect_event"/>-->
+		<add key="verification_url" value="" />
+	</TestHttpDestConfig>
+	
+	
+
+
+
+	<!-- The Paream configuration  For WebAPIAdaptor -->
+	
+	
+	<HostIntegrationListenerConfig>
+		<add key="log_name" value="HostIntegrationListenerTCPConfig.log"/>
+		<add key="log_level" value="64"/>
+		<add key="log_hex" value="0"/>
+	</HostIntegrationListenerConfig>
+
+
+	<TestHttpDestinationConfig>
+		<add key="log_name" value="test_dest_http.log"/>
+		<add key="log_level" value="64"/>
+		<add key="log_hex" value="0"/>
+		<add key="html_decode" value="0"/>
+		<add key="request_timeout" value="30"/>
+		<add key="json_convert" value="y"/>
+		<add key="log_headers" value="y"></add>
+		<!--<add key="connect_event" value="AMLhttp_connect_event"/>-->
+		<add key="verification_url" value="" />
+	</TestHttpDestinationConfig>
+
+
+
+</dynamicadaptor>

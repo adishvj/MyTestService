@@ -1,0 +1,49 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "WebAPIHost": "Trace",
+      "Default": "Trace",
+      "Microsoft": "Warning",
+      "Microsoft.Hosting.Lifetime": "Information"
+    }
+  },
+  "AllowedHosts": "*",
+  "IPWhiteList": "*",
+  "IPWhiteList_local": "127.0.0.1,::1",
+  "DynamicRouter": {
+    "ResourceBasePath": "Config\\DynamicRouter",
+    "Routes": [
+      {
+        "Name": "Api Level 1",
+        "Path": "routes.xml"
+      },
+      {
+        "Name": "Api Level 2",
+        "Path": "routesV2.xml"
+      }
+    ]
+  },
+  "AWSSecretManagerOptions": {
+    "SecretName": "npss/test/secrets",
+    "Region": "me-central-1",
+    "AwsAccessKey": "",
+    "AwsAccessSecret": ""
+  },
+  "Authentication": {
+    "type": "basic",
+    "realm": "npssservice",
+    "npssservice": [
+      {
+        "user": "admin",
+        "password": "password"
+      }
+    ]
+  },
+  "Kestrel": {
+    "Endpoints": {
+      "Http": {
+        "Url": "http://localhost:5010"
+      }
+    }
+  }
+}

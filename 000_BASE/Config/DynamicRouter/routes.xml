@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<route basePath="/api" allowAnonymous="n">
+	<v1.0>
+		<hostgatewayservice>
+			<HostIntegrationListenerAPIRequest method="POST" id="0001">
+				<urlParams>
+				</urlParams>
+				<contentTypes>
+					<contentType>application/json</contentType>
+				</contentTypes>
+				<requestType schema="schema\v1.0\hostgatewayservice\HostIntegrationListenerRequest.xsd"/>
+				<responseType schema="schema\v1.0\hostgatewayservice\HostIntegrationListenerResponse.xsd"/>
+			</HostIntegrationListenerAPIRequest>
+
+
+
+			
+			
+			
+		</hostgatewayservice>
+	</v1.0>
+</route>

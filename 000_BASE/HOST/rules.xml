@@ -1,0 +1,16 @@
+<rulesets>
+  <ruleset type="ACK" mode="import">
+    <rule record_type="ATR" validation="Expression">
+      <expression storedproc="0">
+        <![CDATA[
+		      DECLARE @OrginalFile varchar(255)
+		      SELECT @OrginalFile = FileHandling_col3 from FTS_FileHandling  where FileHandling_File_Name = @sFileName AND FileHandling_col1='AHR'
+		      SELECT @result=count(1) From  FTS_CBTransmitHeader WHERE CBT_OutFileName = @OrginalFile AND CBT_AckType IS NOT NULL
+		      ]]>
+      </expression>
+      <fieldname>FileHandling_col3</fieldname>
+      <result>0</result>
+      <message><![CDATA[Duplicate Acknowledgement received from CB]]></message>
+    </rule>
+  </ruleset>
+</rulesets>

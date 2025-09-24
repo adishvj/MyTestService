@@ -1,0 +1,333 @@
+{
+  "ServiceList": {
+    "Services": [
+      {
+        "Name": "TestDBService",
+        "Type": "UnityServices.DynamicAdaptorService, DynamicAdaptorV3",
+        "Assembly": "DynamicAdaptorV3.dll",
+        "ServiceGroup": "default"
+      },
+      {
+        "Name": "HostIntegrationListnerService",
+        "Type": "UnityServices.DynamicAdaptorService, DynamicAdaptorV3",
+        "Assembly": "DynamicAdaptorV3.dll",
+        "ServiceGroup": "default"
+      },
+   
+      //{
+      //  "Name": "TestIceAdaptorService",
+      //  "Type": "UnityServices.DynamicAdaptorService, DynamicAdaptorV3",
+      //  "Assembly": "DynamicAdaptorV3.dll",
+      //  "ServiceGroup": "default"
+      //},
+      //{
+      //  "Name": "TestICEAdaptorReceiverService",
+      //  "Type": "UnityServices.DynamicAdaptorService, DynamicAdaptorV3",
+      //  "Assembly": "DynamicAdaptorV3.dll",
+      //  "ServiceGroup": "default"
+      //}
+
+    ]
+  },
+
+  "eventSettings": {
+    "Events": []
+  },
+
+  "DatabaseSettings": {
+    "DefaultSqlCommandTimeout": "60"
+  },
+
+  "AWSSecretManagerOptions": {
+    "SecretName": "npss/test/secrets",
+    "Region": "me-central-1",
+    "AwsAccessKey": "",
+    "AwsAccessSecret": ""
+  },
+
+  "ServiceSettings": {
+    "ProjectPath": "HOST",
+    "LogDirectory": "C:\\Users\\adish.vijayan\\Downloads\\gw_gateway_service\\gw_gateway_service\\Logs\\${hostname}",
+    "ConnectionStringName": "DefConnectionString",
+    "service_process_model": "isolated",
+    "SQLCommandTimeOut": "30",
+    "DynamicAdaptor:DisableXSLCache": "n"
+  },
+
+  "DynamicAdaptor": {
+    "AesEncryption": {
+      "EncryptionKey": "-"
+    }
+  },
+
+  "ServiceLogMaskSettings": {
+    "HOSTIntegrationListenerAPIService": {
+      "AdaptorLog": "0",
+      "XmlTags": "",
+      "JsonTags": ""
+    },
+    "HOSTEnquiryPostingICEService": {
+      "AdaptorLog": "0",
+      "XmlTags": "",
+      "JsonTags": ""
+    },
+    "HostIntegrationListenerSrcConfig": {
+      "AdaptorLog": "1",
+      "XmlTags": "",
+      "JsonTags": "",
+      "LogLevel": "64"
+    },
+    "EnquiryPostingTriggerDestConfig": {
+      "AdaptorLog": "1",
+      "XmlTags": "",
+      "JsonTags": "",
+      "LogLevel": "64"
+    },
+    "EnquiryPostingSrcConfig": {
+      "AdaptorLog": "1",
+      "XmlTags": "",
+      "JsonTags": "",
+      "LogLevel": "64"
+    },
+    "AccountEnquiryDestConfig": {
+      "AdaptorLog": "1",
+      "XmlTags": "",
+      "JsonTags": "",
+      "LogLevel": "64"
+    },
+    "CIFEnquiryDestConfig": {
+      "AdaptorLog": "1",
+      "XmlTags": "",
+      "JsonTags": "",
+      "LogLevel": "64"
+    },
+    "PostingDestConfig": {
+      "AdaptorLog": "1",
+      "XmlTags": "",
+      "JsonTags": "",
+      "LogLevel": "64"
+    }
+  },
+
+  "ConnectionStrings": {
+    "DefConnectionString": "Server=UIGLT228\\SQLSERVER2019;Database=DataServices;User Id=sa;Password=Password123;Encrypt=false;MultipleActiveResultSets=false"
+  },
+
+  "NLog": {
+    "throwConfigExceptions": true,
+    "internalLogLevel": "info",
+    "internalLogFile": "c:/temp/internal-nlog.txt",
+    "variables": {
+      "logdir": "${basedir}/logs",
+      "sendErrorLevelFlag": "",
+      "sendErrorListenerUrl": "",
+      "errorServiceName": "gw_host_gateway_service",
+      "errorServiceType": "CORE_HST",
+      "nlogAuth": "-"
+    },
+    "extensions": [
+      { "assembly": "NLog.Extensions.Logging" },
+      { "assembly": "NLog.Web.AspNetCore" }
+    ],
+    "targets": {
+      "async": "true",
+      "UnityServices": {
+        "type": "File",
+        "createDirs": "true",
+        "fileName": "${var:logdir}/UnityServices.log",
+        "layout": "${longdate} :[${uppercase:${level}}] ${message}",
+        "archiveAboveSize": "1048576"
+      },
+      "UnityServices_default": {
+        "type": "File",
+        "createDirs": "true",
+        "fileName": "${var:logdir}/UnityServices_default.log",
+        "layout": "${longdate} :[${uppercase:${level}}] ${message}",
+        "archiveAboveSize": "1048576"
+      },
+      "TestDBService": {
+        "type": "File",
+        "createDirs": "true",
+        "fileName": "${var:logdir}/TestDBService.log",
+        "layout": "${longdate} :[${uppercase:${level}}] ${message}",
+        "archiveAboveSize": "1048576"
+      },
+      "HostIntegrationListnerService": {
+        "type": "File",
+        "createDirs": "true",
+        "fileName": "${var:logdir}/HostIntegrationListnerService.log",
+        "layout": "${longdate} :[${uppercase:${level}}] ${message}",
+        "archiveAboveSize": "1048576"
+      },
+
+      //"TestIceAdaptorService": {
+      //  "type": "File",
+      //  "createDirs": "true",
+      //  "fileName": "${var:logdir}/TestIceAdaptorService.log",
+      //  "layout": "${longdate} :[${uppercase:${level}}] ${message}",
+      //  "archiveAboveSize": "1048576"
+
+      //},
+
+      //"TestICEAdaptorReceiverService": {
+      //  "type": "File",
+      //  "createDirs": "true",
+      //  "fileName": "${var:logdir}/TestICEAdaptorReceiverService.log",
+      //  "layout": "${longdate} :[${uppercase:${level}}] ${message}",
+      //  "archiveAboveSize": "1048576"
+
+      //},
+      "logconsole": {
+        "type": "Console"
+      },
+      "AllErrors": {
+        "type": "File",
+        "createDirs": "true",
+        "fileName": "${var:logdir}/AllErrors.log",
+        "layout": "${longdate} :[${uppercase:${level}}] [${logger}] ${message}",
+        "archiveAboveSize": "1048576"
+      },
+      "AllInfo": {
+        "type": "File",
+        "createDirs": "true",
+        "fileName": "${var:logdir}/AllInfo.log",
+        "layout": "${longdate} :[${uppercase:${level}}] [${logger}] ${message}",
+        "archiveAboveSize": "1048576"
+      },
+      "WebAPIHost": {
+        "type": "File",
+        "createDirs": "true",
+        "fileName": "${var:logdir}/WebAPIHost/WebAPIHost-${shortdate}.log",
+        "layout": "${longdate} :[${uppercase:${level}}] ${message}",
+        "archiveAboveSize": "1048576"
+      },
+      "sendHttp": {
+        "type": "WebService",
+        "url": "${var:sendErrorListenerUrl}",
+        "protocol": "JsonPost",
+        "encoding": "utf-8",
+        "preAuthenticate": "true",
+        "header": {
+          "name": "Authorization",
+          "layout": "${var:nlogAuth}"
+        },
+        "parameter": {
+          "layout": {
+            "type": "JsonLayout",
+            "attributes": [
+              {
+                "name": "NLogNotifyErrorRequest",
+                "encode": false,
+                "layout": {
+                  "type": "JsonLayout",
+                  "attributes": [
+                    {
+                      "name": "Level",
+                      "layout": "${level:upperCase=true}"
+                    },
+                    {
+                      "name": "ServiceType",
+                      "layout": "${var:errorServiceType}"
+                    },
+                    {
+                      "name": "ServiceName",
+                      "layout": "${var:errorServiceName}"
+                    },
+                    {
+                      "name": "Source",
+                      "layout": "${logger}"
+                    },
+                    {
+                      "name": "Thread",
+                      "layout": "${threadid}"
+                    },
+                    {
+                      "name": "Message",
+                      "layout": "${message}"
+                    },
+                    {
+                      "name": "Utc",
+                      "layout": "${date:universalTime=true:format=yyyy-MM-dd HH\\:mm\\:ss.fff}"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+
+      "NetworkEx": {
+        "type": "Network",
+        "address": "udp://127.0.0.1:6600",
+        "layout": "${net-stx}[${logger}]:[${longdate}][${uppercase:${level}}]- ${message}${net-etx}"
+      }
+    },
+
+    "rules": [
+      {
+        "logger": "*",
+        "minLevel": "Warn",
+        "writeTo": "AllErrors"
+      },
+      {
+        "logger": "*",
+        "level": "Info",
+        "writeTo": "AllInfo"
+      },
+      {
+        "logger": "*",
+        "minLevel": "${var:sendErrorLevelFlag}",
+        "writeTo": "sendHttp"
+      },
+      {
+        "logger": "UnityServices",
+        "minLevel": "Debug",
+        "writeTo": "UnityServices"
+      },
+      {
+        "logger": "UnityServices_default",
+        "minLevel": "Debug",
+        "writeTo": "UnityServices_default"
+      },
+      {
+        "logger": "TestDBService",
+        "minLevel": "Debug",
+        "writeTo": "TestDBService"
+      },
+
+      {
+        "logger": "HostIntegrationListnerService",
+        "minLevel": "Debug",
+        "writeTo": "HostIntegrationListnerService"
+      },
+      //{
+      //  "logger": "TestIceAdaptorService",
+      //  "minLevel": "Debug",
+      //  "writeTo": "TestIceAdaptorService"
+      //},
+      //{
+      //  "logger": "TestICEAdaptorReceiverService",
+      //  "minLevel": "Debug",
+      //  "writeTo": "TestICEAdaptorReceiverService"
+      //},
+
+      {
+        "logger": "WebAPIHost.*",
+        "minlevel": "Trace",
+        "writeTo": "WebAPIHost",
+        "final": "true"
+      },
+      {
+        "logger": "Microsoft.*",
+        "maxlevel": "Debug",
+        "final": "true"
+      },
+      {
+        "logger": "System.Net.Http.*",
+        "maxlevel": "Debug",
+        "final": "true"
+      }
+    ]
+  }
+}
